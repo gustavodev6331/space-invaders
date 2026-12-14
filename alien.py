@@ -7,3 +7,4 @@ class Alien(Turtle):
         self.color("white")
         self.penup()
         self.goto(x, y)
+        self.setheading(90)
