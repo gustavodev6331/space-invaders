@@ -44,10 +44,11 @@ alien_shape = (
 screen.register_shape("alien", alien_shape)
 
 aliens = []
-for i in range(5):
-    alien = Alien(-200 + i * 100, 200)
-    aliens.append(alien)
 
 
+for i in range(3):
+    for j in range(5):
+        alien = Alien(-200 + j * 100, 200 - i * 60)
+        aliens.append(alien)
 
 screen.exitonclick()
