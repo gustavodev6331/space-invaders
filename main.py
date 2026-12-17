@@ -45,19 +45,33 @@ screen.register_shape("alien", alien_shape)
 
 aliens = []
 
-alien_direction = 10
+alien_speed = 10
+alien_direction = 1
+
 
 for i in range(3):
     for j in range(5):
         alien = Alien(-200 + j * 100, 200 - i * 60)
         aliens.append(alien)
+
 def move_aliens():
     global alien_direction
+    global alien_speed
+    reached_edge = False
+
     for alien in aliens:
-        alien.setx(alien.xcor() + alien_direction)
-        if alien.xcor() > 380 or alien.xcor() < -380:
-            alien_direction *= -1
-            alien.sety(alien.ycor() - 10)
+        alien.setx(alien.xcor() + alien_speed * alien_direction)
+
+        if alien.xcor() > 370 or alien.xcor() < -370:
+            reached_edge = True
+
+    if reached_edge:
+        alien_direction *= -1
+        alien_speed += 5
+
+        for alien in aliens:
+            alien.sety(alien.ycor() - 15)
+
     screen.ontimer(move_aliens, 100)
 
 
